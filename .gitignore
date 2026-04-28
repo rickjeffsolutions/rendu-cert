@@ -1,0 +1,108 @@
+# RenduCert .gitignore
+# started this project in feb and already have 3 copies of my .env floating around — never again
+
+# Dependencies
+node_modules/
+vendor/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+out/
+.next/
+.nuxt/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets — merde, committed the stripe key AGAIN on March 2nd, see commit a3f9b1c
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.yaml
+secrets.json
+config/credentials.yml
+config/master.key
+
+# Local overrides that nobody else needs
+.env.override
+local_config.py
+local_settings.py
+# TODO: ask Fatima if she wants her local postgres config tracked or not
+
+# Certificates & keys (wine cert pipeline generates a LOT of these)
+*.pem
+*.key
+*.p12
+*.pfx
+certs/local/
+signing_keys/
+# CR-1187 — do not commit the AOC authority root cert either, learned this the hard way
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pip-debug.log
+
+# OS garbage
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Test artifacts
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+*.test.db
+# le dossier de test de Romain — à ne pas versionner
+test_output/
+fixtures/generated/
+
+# Blockchain / cert ledger temp files
+# этот каталог растёт до 2гб если не следить — не коммитить
+ledger_cache/
+block_staging/
+*.pending_block
+
+# OCR temp (we scan actual paper fax docs because 2024 apparently)
+ocr_workspace/
+fax_inbox_local/
+scanned_raw/
+
+# Docker local overrides
+docker-compose.override.yml
+
+# Terraform (infra/ dir, JIRA-4412)
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!example.tfvars
+
+# Misc
+*.bak
+*.tmp
+scratch/
+wip/
+# 不要删除wip目录下的notes.txt — 还没写完
